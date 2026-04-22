@@ -1,0 +1,32 @@
+{
+  "default_profile": "default",
+  "profiles": {
+    "default": {
+      "label": "Default client",
+      "description": "Flags every mismatch with zero tolerance and enforces weekly contract limits.",
+      "rate_tolerance": 0,
+      "hours_tolerance": 0,
+      "amount_tolerance": 0,
+      "enforce_worked_hours_limit": true,
+      "enforce_billed_hours_limit": true
+    },
+    "flexible-retainer": {
+      "label": "Flexible retainer client",
+      "description": "Allows small billing deltas before raising a discrepancy, while still enforcing billed hour limits.",
+      "rate_tolerance": 1,
+      "hours_tolerance": 1,
+      "amount_tolerance": 25,
+      "enforce_worked_hours_limit": false,
+      "enforce_billed_hours_limit": true
+    },
+    "strict-audit": {
+      "label": "Strict audit client",
+      "description": "Uses zero tolerance and enforces both worked and billed hour limits for every row.",
+      "rate_tolerance": 0,
+      "hours_tolerance": 0,
+      "amount_tolerance": 0,
+      "enforce_worked_hours_limit": true,
+      "enforce_billed_hours_limit": true
+    }
+  }
+}

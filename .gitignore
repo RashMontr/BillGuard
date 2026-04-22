@@ -1,0 +1,21 @@
+# Local secrets
+.env.local
+
+# Package manager / Netlify artifacts
+node_modules/
+.netlify/
+netlify-dev.log
+
+# Python cache files
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated validation outputs
+data/output/*.csv
+data/output/*.json
+!data/output/.gitkeep
+
+# Local reference files used during development
+AGENTS.md
+AI_Technical_Test_Pack_v2.pdf

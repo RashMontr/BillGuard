@@ -1,0 +1,14 @@
+{
+  "name": "tp-billing-validation-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev",
+    "test:python": "python -m unittest discover -s tests -v",
+    "validate:sample": "python main.py --skip-ai"
+  },
+  "dependencies": {
+    "@netlify/functions": "^4.2.4",
+    "openai": "^6.6.0"
+  }
+}

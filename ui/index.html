@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing Validation Results</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./static/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to Main Content</a>
+
+    <main id="main-content" class="page">
+        <header class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Billing Validation</p>
+                <h1>Review Billing Exceptions Without Leaving the Browser</h1>
+                <p class="intro">
+                    Upload the three source files, run validation and review mismatches,
+                    AI notes, and suggested actions in one workspace.
+                </p>
+                <div class="hero-meta">
+                    <span class="meta-pill">Secure Server Processing</span>
+                    <span class="meta-pill">CSV in, table out</span>
+                    <span class="meta-pill">AI Notes Included</span>
+                </div>
+            </div>
+
+            <div class="hero-aside panel hero-panel">
+                <p class="hero-panel-label">Flow</p>
+                <ol class="hero-steps">
+                    <li>Upload timesheet, contracts, and billing files</li>
+                    <li>Run validation and discrepancy detection</li>
+                    <li>Review exceptions and download the result set</li>
+                </ol>
+            </div>
+        </header>
+
+        <section class="panel upload-panel" aria-labelledby="upload-section-title">
+            <div class="section-heading">
+                <h2 id="upload-section-title">Upload Files</h2>
+                <p>Select the three CSV files required for validation.</p>
+            </div>
+            <div class="upload-grid">
+                <div>
+                    <label for="timesheet-file" class="upload-label">Timesheet File</label>
+                    <label for="timesheet-file" class="file-dropzone">
+                        <input id="timesheet-file" name="timesheet" type="file" accept=".csv" aria-describedby="upload-help">
+                        <span class="file-dropzone-title">Choose timesheet.csv</span>
+                        <span class="file-dropzone-text" data-file-text="timesheet-file">No file selected yet</span>
+                    </label>
+                </div>
+                <div>
+                    <label for="contracts-file" class="upload-label">Contracts File</label>
+                    <label for="contracts-file" class="file-dropzone">
+                        <input id="contracts-file" name="contracts" type="file" accept=".csv" aria-describedby="upload-help">
+                        <span class="file-dropzone-title">Choose contracts.csv</span>
+                        <span class="file-dropzone-text" data-file-text="contracts-file">No file selected yet</span>
+                    </label>
+                </div>
+                <div>
+                    <label for="billing-file" class="upload-label">Billing File</label>
+                    <label for="billing-file" class="file-dropzone">
+                        <input id="billing-file" name="billing" type="file" accept=".csv" aria-describedby="upload-help">
+                        <span class="file-dropzone-title">Choose billing.csv</span>
+                        <span class="file-dropzone-text" data-file-text="billing-file">No file selected yet</span>
+                    </label>
+                </div>
+            </div>
+            <div class="profile-row">
+                <label for="client-profile" class="upload-label">Client Rule Profile</label>
+                <select id="client-profile" class="profile-select" name="client_profile">
+                    <option value="default">Default client</option>
+                    <option value="flexible-retainer">Flexible retainer client</option>
+                    <option value="strict-audit">Strict audit client</option>
+                </select>
+                <p class="helper-text profile-help">
+                    Swap rule profiles without changing code. This is the bonus-path support for different client contract rules.
+                </p>
+            </div>
+            <div class="actions-row">
+                <button id="generate-button" class="primary-button" type="button">Generate Table</button>
+                <button id="download-button" class="secondary-button hidden" type="button">Download CSV</button>
+                <button id="clear-button" class="secondary-button" type="button">Clear Saved Data</button>
+            </div>
+            <p id="upload-help" class="helper-text">
+                Use the same input files as the Python workflow: <strong>timesheet.csv</strong>,
+                <strong>contracts.csv</strong>, and <strong>billing.csv</strong>.
+            </p>
+        </section>
+
+        <section class="summary-grid" aria-label="Summary">
+            <article class="panel summary-card">
+                <span class="summary-label">Total rows</span>
+                <strong id="total-count">0</strong>
+            </article>
+            <article class="panel summary-card">
+                <span class="summary-label">OK</span>
+                <strong id="ok-count">0</strong>
+            </article>
+            <article class="panel summary-card">
+                <span class="summary-label">ERROR</span>
+                <strong id="error-count">0</strong>
+            </article>
+        </section>
+
+        <section class="panel filters" aria-labelledby="filter-section-title">
+            <h2 id="filter-section-title" class="filters-title">Filter Results</h2>
+            <div class="filter-group" role="group" aria-label="Filter table rows">
+                <button class="filter-button active" data-filter="ALL" type="button">All</button>
+                <button class="filter-button" data-filter="OK" type="button">OK</button>
+                <button class="filter-button" data-filter="ERROR" type="button">ERROR</button>
+            </div>
+        </section>
+
+        <section class="panel table-panel" aria-labelledby="results-section-title">
+            <div class="section-heading">
+                <h2 id="results-section-title">Validation Results</h2>
+                <p>Review mismatches, AI notes, and suggested actions in one table.</p>
+            </div>
+
+            <div id="empty-state" class="empty-state" aria-live="polite">
+                Upload the three input files and click Generate table.
+            </div>
+
+            <div class="table-wrapper">
+                <table id="results-table" class="results-table hidden">
+                    <colgroup>
+                        <col class="col-status">
+                        <col class="col-employee">
+                        <col class="col-project">
+                        <col class="col-number">
+                        <col class="col-number">
+                        <col class="col-number">
+                        <col class="col-number">
+                        <col class="col-number">
+                        <col class="col-number">
+                        <col class="col-number">
+                        <col class="col-number">
+                        <col class="col-number">
+                        <col class="col-number">
+                        <col class="col-number">
+                        <col class="col-source">
+                        <col class="col-issues">
+                        <col class="col-note">
+                        <col class="col-action">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Employee</th>
+                            <th>Project</th>
+                            <th>Hours Worked</th>
+                            <th>Contract Limit</th>
+                            <th>Contract Rate</th>
+                            <th>Hours Billed</th>
+                            <th>Charged Rate</th>
+                            <th>Expected Hours</th>
+                            <th>Hours Difference</th>
+                            <th>Rate Difference</th>
+                            <th>Expected Amount</th>
+                            <th>Billed Amount</th>
+                            <th>Amount Difference</th>
+                            <th>Record Source</th>
+                            <th>Issues</th>
+                            <th>AI Explanation</th>
+                            <th>Suggested Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="./static/app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,5 @@
+[build]
+  publish = "ui"
+
+[functions]
+  directory = "netlify/functions"
