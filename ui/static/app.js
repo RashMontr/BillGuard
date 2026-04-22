@@ -71,59 +71,11 @@ function updateSummary(rows) {
     errorCount.textContent = rows.filter((row) => row.Status === "ERROR").length;
 }
 
-function buildPersistedState(rows, filterValue) {
-    return {
-        savedAt: new Date().toISOString(),
-        filter: filterValue || activeFilter,
-        clientProfile: clientProfileInput?.value || "default",
-        rows,
-    };
-}
-
-function saveSession(rows) {
-    try {
-        const state = buildPersistedState(rows, activeFilter);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-        // keep running if localStorage is not available
-    }
-}
-
 function clearSessionCache() {
     try {
         localStorage.removeItem(STORAGE_KEY);
     } catch {
         // keep running if localStorage is not available
-    }
-}
-
-function hydrateSession() {
-    let payload;
-
-    try {
-        payload = localStorage.getItem(STORAGE_KEY);
-    } catch {
-        return null;
-    }
-    if (!payload) {
-        return null;
-    }
-
-    try {
-        const state = JSON.parse(payload);
-        if (!state || !Array.isArray(state.rows)) {
-            return null;
-        }
-
-        return {
-            rows: state.rows,
-            filter: state.filter || "ALL",
-            clientProfile: state.clientProfile || "default",
-            savedAt: state.savedAt || "",
-        };
-    } catch {
-        clearSessionCache();
-        return null;
     }
 }
 
@@ -260,7 +212,6 @@ function loadRows(rows) {
     latestCsvOutput = buildCsv(rows);
     updateSummary(rows);
     renderTable();
-    saveSession(rows);
     downloadButton.classList.remove("hidden");
     generateButton.disabled = false;
     generateButton.textContent = "Generate Table";
@@ -294,25 +245,6 @@ function clearResults() {
         clientProfileInput.value = "default";
     }
 
-    generateButton.disabled = false;
-    generateButton.textContent = "Generate Table";
-}
-
-function hydrateFromCache() {
-    const session = hydrateSession();
-    if (!session) {
-        return;
-    }
-
-    allRows = session.rows;
-    latestCsvOutput = buildCsv(allRows);
-    if (clientProfileInput) {
-        clientProfileInput.value = session.clientProfile;
-    }
-    setFilterState(session.filter);
-    updateSummary(allRows);
-    renderTable();
-    downloadButton.classList.remove("hidden");
     generateButton.disabled = false;
     generateButton.textContent = "Generate Table";
 }
@@ -395,10 +327,8 @@ filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
         setFilterState(button.dataset.filter);
         renderTable();
-        saveSession(allRows);
     });
 });
 
 clearButton.addEventListener("click", clearResults);
-
-hydrateFromCache();
+clearSessionCache();
