@@ -19,3 +19,4 @@ data/output/*.json
 # Local reference files used during development
 AGENTS.md
 AI_Technical_Test_Pack_v2.pdf
+score.md
