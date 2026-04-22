@@ -17,6 +17,10 @@ The project combines:
 - an optional AI explanation layer on top of the deterministic findings
 - configurable client rule profiles for the bonus multi-client requirement
 
+## Live app
+
+- Netlify demo: [https://billguard-rashmontr.netlify.app](https://billguard-rashmontr.netlify.app)
+
 ---
 
 ## What the project does
